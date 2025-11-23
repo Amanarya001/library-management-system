@@ -18,13 +18,17 @@ from django.core.mail import send_mail
 from django.contrib.auth.hashers import make_password
 from django.contrib.auth import get_user_model
 from django.contrib.auth import update_session_auth_hash
+from django.shortcuts import get_object_or_404
+from .models import Book
+from django.db.models import Q
+
 User = get_user_model()
 
 
 
 # Create your views here.
 def index(request):
-    return render(request, 'index.html', )
+    return render(request, 'library/index.html')
 
 # Create your login here.
 def login(request):  
@@ -145,23 +149,43 @@ def homepage(request):
 
 # Create your homepage after login here.
 def homepage2(request):
-    return render(request, "library/homepage2.html")
+
+    # Trending books: order by borrow_count descending
+    trending_books = Book.objects.all().order_by('-borrow_count', '-id')  # Most borrowed first, then newest
+
+    # Group books by category
+    categories = Book.objects.values_list('category', flat=True).distinct()
+    books_by_category = {}
+    for cat in categories:
+        books_by_category[cat] = Book.objects.filter(category=cat)
+
+
+    return render(request, 'library/homepage2.html', {'books_by_category': books_by_category})
+
+# Create your homepage search bar here.
+def search_books(request):
+    query = request.GET.get('q', '')
+    books = Book.objects.filter(
+        Q(title__icontains=query) | Q(category__icontains=query)
+    )
+    return render(request, 'library/search_results.html', {'books': books, 'query': query})
+
 
 # Create your add_book here.
 def add_book(request):
     categories = Category.objects.all()  # send categories to template
 
     if request.method == "POST":
+        id = request.POST.get("id")
         title = request.POST.get("title")
-        author = request.POST.get("author")
         category = request.POST.get("category")
-        published_date = request.POST.get("published_date")
+        image = request.FILES.get('image')  
 
         Book.objects.create(
+            id=id,
             title=title,
-            author=author,
             category=category,
-            published_date=published_date if published_date else None
+            image=image if image else None
         )
 
         return redirect("book_list")  # redirect to list of books
@@ -172,6 +196,22 @@ def add_book(request):
 def book_list(request):
     books = Book.objects.all()  # Fetch all added books
     return render(request, 'library/book_list.html', {'books': books})
+
+# View to handle image upload
+def add_image(request, id):
+    book = get_object_or_404(Book, id=id)
+    if request.method == "POST" and "image" in request.FILES:
+        book.image = request.FILES["image"]
+        book.save()
+    return redirect("book_list")  # redirect back to the list
+
+# View to delete a book
+def delete_book(request, id):
+    book = get_object_or_404(Book, id=id)
+    if request.method == "POST":
+        book.delete()
+    return redirect("book_list")
+
 
 # Create your about us here.
 def about_us(request):
@@ -255,6 +295,25 @@ def logout_view(request):
     logout(request)
     return redirect('homepage')
 
+
+# homepage borrow butun
+@login_required
+def borrow_book(request, book_id):
+    book = get_object_or_404(Book, id=book_id)
+    if not book.is_borrowed:
+        book.is_borrowed = True
+        book.borrowed_by = request.user
+        book.borrow_count += 1
+        book.save()
+    return redirect('homepage2')
+
+# homepage buy book butun
+@login_required
+def buy_book(request, book_id):
+    book = get_object_or_404(Book, id=book_id)
+    # Here you can add logic to create an order or payment
+    print(f"{request.user} bought {book.title}")
+    return redirect('homepage2')
 
 
  

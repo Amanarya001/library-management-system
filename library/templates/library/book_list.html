@@ -17,6 +17,7 @@
             <a href="{% url 'about_us' %}">ℹ️ About Us</a>
             <a href="{% url 'contact_us' %}">📞 Contact Us</a>
             <a href="{% url 'book_list' %}">📚 My Books</a>
+            <a href="{% url 'add_book' %}">📚 Add Books</a>
             
         </div>
 
@@ -33,6 +34,16 @@
         </div>
     </div>
     </div> 
+<!-- Search Bar Section -->
+<div class="search-bar">
+    <form method="GET" action="{% url 'search_books' %}">
+        <input type="text" name="q" placeholder="Search books by title or category..." required>
+        <button type="submit">Search 🔍</button>
+    </form>
+</div>
+
+
+<!-- creatin table Section -->
     
     <div class="container">
     <h2>All Books</h2>
@@ -41,19 +52,37 @@
     <div class="container_table">
     <table>
     <tr>
+        <th>ID</th>
         <th>Title</th>
-        <th>Author</th>
         <th>Category</th>
-        <th>published_date</th>
-        <th>links</th>
+        <th>image</th>
+        <th>Action</th>
     </tr>
     {% for book in books %}
     <tr>
+        <td>{{ book.id}}</td>
         <td>{{ book.title }}</td>
-        <td>{{ book.author }}</td>
         <td>{{ book.category }}</td>
-        <td>{{ published_date}}</td>
-        <td>{{ links}}</td>
+        <td>
+        {% if book.image %}
+            <!-- Show image -->
+            <img src="{{ book.image.url }}" alt="{{ book.title }}" width="80" height="80">
+            {% else %}
+           <!-- Inline file input form to upload image -->
+            <form method="post" enctype="multipart/form-data" action="{% url 'add_image' book.id %}">
+                {% csrf_token %}
+                <input type="file" name="image" accept="image/*" required>
+                <button type="submit">Upload</button>
+            </form>
+        {% endif %}
+        </td>
+        <td>
+        <!-- Delete button -->
+        <form method="post" action="{% url 'delete_book' book.id %}">
+            {% csrf_token %}
+            <button type="submit">Delete</button>
+        </form>
+        </td>
     </tr>
     {% empty %}
     <tr>

@@ -1,0 +1,26 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Search Results</title>
+    <link rel="stylesheet" href="{% static 'library/css/book_list.css' %}">
+</head>
+<body>
+    <h2>Search Results for "{{ query }}"</h2>
+    <div class="carousel-container">
+        {% for book in books %}
+            <div class="book-card">
+                {% if book.image %}
+                    <img src="{{ book.image.url }}" alt="{{ book.title }}">
+                {% else %}
+                    <img src="{% static 'library/images/library_logo.jpg' %}" alt="{{ book.title }}">
+                {% endif %}
+                <p>{{ book.title }}</p>
+            </div>
+        {% empty %}
+            <p>No books found.</p>
+        {% endfor %}
+    </div>
+</body>
+</html>

@@ -33,43 +33,36 @@
     color: #f39c12;
 }
 
-/* Right menu items as log-out  buttons */
-.nav-right {
-    margin-left: 15px;
-    width: 50px;       /* desired width */
-    height: 40px;      /* desired height */
+
+/* Search Bar Section */
+.search-bar {
+    float:right;
+    margin: 20px auto;
+    margin-bottom: 1px;
+    text-align: center;
+    
 }
 
-.nav-right a {
-    display: block;
-    width: 100%;
-    height: 100%;
-    position: relative;   /* anchor images inside */
+.search-bar input[type="text"] {
+    width: 50%;
+    padding: 8px 12px;
+    font-size: 16px;
+    border: 1px solid #ccc;
     border-radius: 5px;
-    overflow: hidden;     /* crop if image bigger */
 }
 
-.nav-right img {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;         /* fill container */
-    height: 100%;
-    object-fit: cover;
+.search-bar button {
+    padding: 8px 15px;
+    font-size: 16px;
+    background-color: #007bff;
+    color: white;
+    border: none;
     border-radius: 5px;
-    transition: opacity 0.3s ease-in-out;
+    cursor: pointer;
 }
 
-.hover-log-out2 {
-    opacity: 0; /* hidden by default */
-}
-
-.nav-right a:hover .hover-log-out2 {
-    opacity: 1;
-}
-
-.nav-right a:hover .main-log-out {
-    opacity: 0;
+.search-bar button:hover {
+    background-color: #0056b3;
 }
 
 
@@ -156,7 +149,7 @@ tr:hover {
     border-radius: 6px;
     font-size: 16px;
     font-weight: bold;
-    transition: background 0.3s ease;
+
 }
 
 .btn:hover {
@@ -251,6 +244,7 @@ tr:hover {
 }
 
 /* Book Carousel/Grid */
+
 .carousel-container {
   
   display: flex;
@@ -259,6 +253,8 @@ tr:hover {
   padding: 10px 0;
   scroll-behavior: smooth;
 }
+
+
 
 .carousel-container::-webkit-scrollbar {
   height: 8px;
@@ -269,24 +265,110 @@ tr:hover {
   border-radius: 5px;
 }
 
-/* Book Card */
+/* Book card style */
 .book-card {
-  min-width: 150px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  padding: 15px;
   text-align: center;
+  width: 180px;
+  transition: transform 0.2s ease;
 }
 
+.book-card:hover {
+  transform: translateY(-5px);
+}
+
+/* Book image */
 .book-card img {
-  width: 120px;
-  height: 160px;
+  width: 100%;
+  height: 220px;
   object-fit: cover;
-  border-radius: 5px;
-  transition: transform 0.3s;
+  border-radius: 8px;
 }
 
-.book-card img:hover {
-  transform: scale(1.05);
+/* Buttons container */
+.book-buttons {
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
 }
 
+/* Button style */
+/* Book Buttons */
+.book-buttons {
+ 
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  gap: 10px; /* spacing between buttons */
+}
+
+.book-buttons .btn {
+
+  flex: 1;               /* Make buttons take equal space */
+  padding: 10px 0;       /* Vertical padding for height */
+  text-align: center;
+  font-size: 14px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  color: #fff;
+  max-width: 80px;
+
+}
+
+/* Borrow button */
+.book-buttons .btn.borrow {
+  background-color: #007bff; /* blue */
+}
+
+.book-buttons .btn.borrow:hover {
+  background-color: #0056b3;
+}
+
+/* Borrowed (disabled) button */
+.book-buttons .btn.borrow:disabled {
+  background-color: #6c757d;
+  cursor: not-allowed;
+}
+
+/* Buy button */
+.book-buttons .btn.buy {
+  background-color: #28a745; /* green */
+}
+
+.book-buttons .btn.buy:hover {
+  background-color: #1e7e34;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .book-buttons {
+    flex-direction: column;
+  }
+
+  .book-buttons .btn {
+    width: 100%;
+  }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .book-card {
+    width: 45%;   /* Two cards per row on tablets */
+  }
+}
+
+@media (max-width: 480px) {
+  .book-card {
+    width: 100%;  /* One card per row on mobile */
+  }
+}
 
 /* Footer */
 .footer {

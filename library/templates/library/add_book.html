@@ -9,6 +9,7 @@
 </head>
 <body>
     <!-- Navbar -->
+
     <div class="navbar">
         <!-- Left links -->
         <div class="nav-left">
@@ -38,34 +39,66 @@
     
     <div class="up_container">
         <h2>Add New Book</h2>
-        <form method="post">
+        <form method="post" enctype="multipart/form-data">
             {% csrf_token %}
+            <label>ID:</label>
+            <input type="text" name="ID" required>
+
             <label>Title:</label>
             <input type="text" name="title" required>
 
-            <label>Author:</label>
-            <input type="text" name="author" required>
-
             <label>Category:</label>
             <select name="category" required>
-                 <option value=""></option>
-                 <option value="Math">Math</option>
-                 <option value="Science">Science</option>
-                 <option value="History">History</option>
-                 <option value="Technology">Technology</option>
-                 <option value="Bio-Science">Bio-Science</option>
-                 <option value="Programming">Programming</option>
-                 <option value="Children">Children</option>
-
+                
+                <option value=""></option>
+                <option value="Novels">Novels</option>
+                <option value="Math">Math</option>
+                <option value="Science">Science</option>
+                <option value="History">History</option>
+                <option value="Technology">Technology</option>
+                <option value="Bio-Science">Bio-Science</option>
+                <option value="Programming">Programming</option>
+                <option value="Children">Children</option>
+                <option value="Science-Fiction">Science-Fiction</option>
+                <option value="Fantasy">Fantasy</option>
+                <option value="Mystery">Mystery</option>
+                <option value="Thriller">Thriller</option>
+                <option value="Romance">Romance</option>
+                <option value="Horror">Horror</option>
+                <option value="Self-Help">Self-Help</option>
+                <option value="Philosophy">Philosophy</option>
+                <option value="Poetry">Poetry</option>
+                <option value="Biography">Biography</option>
+                <option value="Autobiography">Autobiography</option>
+                <option value="Classic">Classic</option>
+                <option value="Adventure">Adventure</option>
+                <option value="Art">Art</option>
+                <option value="Comics">Comics</option>
+                <option value="Cookbook">Cookbook</option>
+                <option value="Drama">Drama</option>
+                <option value="Economics">Economics</option>
+                <option value="Engineering">Engineering</option>
+                <option value="Law">Law</option>
+                <option value="Medical">Medical</option>
+                <option value="Psychology">Psychology</option>
+                <option value="Religion">Religion</option>
+                <option value="Travel">Travel</option>
+                <option value="Education">Education</option>
+                <option value="Children-Young-Adult">Children-Young-Adult</option>
+                <option value="Environment">Environment</option>
+                <option value="Politics">Politics</option>
+                <option value="Journalism">Journalism</option>
 
             </select>
 
-            <label>Published Date:</label>
-            <input type="date" name="published_date">
+             <label for="image">Add Image:</label>
+             <input type="file" id="image" name="image" accept="image/*">
 
             <button type="submit">Add Book</button>
         </form>
     </div>
+
+
 <!-- Footer -->
 <footer class="footer">
     <div class="footer-container">

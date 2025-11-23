@@ -9,7 +9,7 @@
 </head>
 <body>
     <!-- Navbar -->
-    <div class="navbar">
+ <div class="navbar">
         <!-- Left links -->
         <div class="nav-left">
             <a href="{% url 'homepage2' %}">
@@ -17,8 +17,7 @@
             </a>
             <a href="{% url 'about_us' %}">ℹ️ About Us</a>
             <a href="{% url 'contact_us' %}">📞 Contact Us</a>
-            <a href="{% url 'book_list' %}">📚 My Books</a>
-            
+            <a href="{% url 'book_list' %}">📚 My Books</a>    
         </div>
 
      <!-- Right links -->
@@ -32,8 +31,58 @@
             </div>
         </div>
     </div>
-    </div>
+</div>
+
+
+<!-- Search Bar Section -->
+<div class="search-bar">
+    <form method="GET" action="{% url 'search_books' %}">
+        <input type="text" name="q" placeholder="Search books by title or category..." required>
+        <button type="submit">Search 🔍</button>
+    </form>
+</div>
+
+<!-- book show Section -->
+{% load static %}
+
 <!-- Recently Returned Section -->
+
+
+<!-- All Categories Section -->
+{% for category, books in books_by_category.items %}
+    <div class="carousel-section">
+        <div class="carousel-section-header">
+            <h2 class="home-h2">{{ category }}</h2>
+        </div>
+        <div class="carousel-container">
+            {% for book in books %}
+                <div class="book-card">
+                    {% if book.image %}
+                        <img src="{{ book.image.url }}" alt="{{ book.title }}">
+                    {% else %}
+                        <img src="{% static 'library/images/library_logo.jpg' %}" alt="{{ book.title }}">
+                    {% endif %}
+                    <p>{{ book.title }}</p>
+                    <div class="book-buttons">
+                        <form action="{% url 'borrow_book' book.id %}" method="post">
+                            {% csrf_token %}
+                            <button type="submit" class="btn borrow" {% if book.is_borrowed %}disabled{% endif %}>
+                                {% if book.is_borrowed %}Borrowed{% else %}Borrow{% endif %}
+                            </button>
+                        </form>
+                        <form action="{% url 'buy_book' book.id %}" method="post">
+                            {% csrf_token %}
+                            <button type="submit" class="btn buy">Buy</button>
+                        </form>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+{% endfor %}
+
+
+<!-- book show  Menual way Section -->
 <div class="carousel-section">
   <div class="carousel-section-header">
     <h2 class="home-h2">
@@ -41,305 +90,105 @@
     </h2>
   </div>
 
+  <!-- Book title and button Section -->
   <div class="carousel-container">
     <div class="book-card">
-      <img src="{% static 'library/images/book1.jpeg' %}" alt="Book1">
+      <img src="{% static 'library/images/Modern Spaces.jpeg' %}" alt="Book1">
       <p>Modern Spaces</p>
+      <div class="book-buttons">
+        <button class="btn borrow">Borrow</button>
+        <button class="btn buy">Buy</button>
+      </div>
     </div>
+ <!-- Book title and button Section -->
     <div class="book-card">
-      <img src="{% static 'library/images/book2.jpeg' %}" alt="Book2">
+      <img src="{% static 'library/images/The Rebirth of You.jpeg' %}" alt="Book2">
       <p>The Rebirth of You</p>
+      <div class="book-buttons">
+        <button class="btn borrow">Borrow</button>
+        <button class="btn buy">Buy</button>
+      </div>
     </div>
-    <div class="book-card">
-      <img src="{% static 'library/images/book3.jpeg' %}" alt="Book3">
+ <!-- Book title and button Section -->
+     <div class="book-card">
+      <img src="{% static 'library/images/Memory.jpeg' %}" alt="Book2">
       <p>Memory</p>
+      <div class="book-buttons">
+        <button class="btn borrow">Borrow</button>
+        <button class="btn buy">Buy</button>
+      </div>
     </div>
-    <div class="book-card">
-      <img src="{% static 'library/images/book4.jpeg' %}" alt="Book4">
+ <!-- Book title and button Section -->
+     <div class="book-card">
+      <img src="{% static 'library/images/The way of the nameless.jpeg' %}" alt="Book2">
       <p>The way of the nameless</p>
+      <div class="book-buttons">
+        <button class="btn borrow">Borrow</button>
+        <button class="btn buy">Buy</button>
+      </div>
     </div>
-    <div class="book-card">
-      <img src="{% static 'library/images/book5.jpeg' %}" alt="Book4">
+ <!-- Book title and button Section -->
+     <div class="book-card">
+      <img src="{% static 'library/images/Planting the seed of hope.jpeg' %}" alt="Book2">
       <p>Planting the seed of hope</p>
+      <div class="book-buttons">
+        <button class="btn borrow">Borrow</button>
+        <button class="btn buy">Buy</button>
+      </div>
     </div>
-    <div class="book-card">
-      <img src="{% static 'library/images/book4.jpeg' %}" alt="Book4">
-      <p>Book Title 6</p>
-    </div>
-    <div class="book-card">
-      <img src="{% static 'library/images/book4.jpeg' %}" alt="Book4">
-      <p>Book Title 7 </p>
-    </div>
-    <div class="book-card">
-      <img src="{% static 'library/images/book4.jpeg' %}" alt="Book4">
-      <p>Book Title8 </p>
-    </div>
-    <div class="book-card">
-      <img src="{% static 'library/images/book4.jpeg' %}" alt="Book4">
-      <p>Book Title 9 </p>
-    </div>
-    <div class="book-card">
-      <img src="{% static 'library/images/book4.jpeg' %}" alt="Book4">
-      <p>Book Title 1o</p>
-    </div>
-  </div>
-
-
-<!-- Recently Returned Section -->
-
-  <div class="carousel-section-header">
-    <h2 class="home-h2">
-      <a href="#">popular Books</a>
-    </h2>
-  </div>
-
-  <div class="carousel-container">
-    <div class="book-card">
-      <img src="{% static 'library/images/book1.jpeg' %}" alt="Book1">
-      <p>book 1</p>
-    </div>
-    <div class="book-card">
-      <img src="{% static 'library/images/book2.jpeg' %}" alt="Book2">
-      <p>The Rebirth of You</p>
-    </div>
-    <div class="book-card">
-      <img src="{% static 'library/images/book3.jpeg' %}" alt="Book3">
-      <p>Memory</p>
-    </div>
-    <div class="book-card">
-      <img src="{% static 'library/images/book4.jpeg' %}" alt="Book4">
-      <p>The way of the nameless</p>
-    </div>
-    <div class="book-card">
-      <img src="{% static 'library/images/book5.jpeg' %}" alt="Book4">
-      <p>Planting the seed of hope</p>
-    </div>
-    <div class="book-card">
-      <img src="{% static 'library/images/book4.jpeg' %}" alt="Book4">
-      <p>Book Title 6</p>
-    </div>
-    <div class="book-card">
-      <img src="{% static 'library/images/book4.jpeg' %}" alt="Book4">
-      <p>Book Title 7 </p>
-    </div>
-    <div class="book-card">
-      <img src="{% static 'library/images/book4.jpeg' %}" alt="Book4">
-      <p>Book Title8 </p>
-    </div>
-    <div class="book-card">
-      <img src="{% static 'library/images/book4.jpeg' %}" alt="Book4">
-      <p>Book Title 9 </p>
-    </div>
-    <div class="book-card">
-      <img src="{% static 'library/images/book4.jpeg' %}" alt="Book4">
-      <p>Book Title 1o</p>
-    </div>
-  </div>
-
-<!-- Recently Returned Section -->
-  <div class="carousel-section-header">
-    <h2 class="home-h2">
-      <a href="#">Trending Books</a>
-    </h2>
-  </div>
-
-  <div class="carousel-container">
-    <div class="book-card">
-      <img src="{% static 'library/images/book1.jpeg' %}" alt="Book1">
+<!-- Book title and button Section -->
+     <div class="book-card">
+      <img src="{% static 'library/images/Modern Spaces.jpeg' %}" alt="Book1">
       <p>Modern Spaces</p>
+      <div class="book-buttons">
+        <button class="btn borrow">Borrow</button>
+        <button class="btn buy">Buy</button>
+      </div>
     </div>
+ <!-- Book title and button Section -->
     <div class="book-card">
-      <img src="{% static 'library/images/book2.jpeg' %}" alt="Book2">
+      <img src="{% static 'library/images/The Rebirth of You.jpeg' %}" alt="Book2">
       <p>The Rebirth of You</p>
+      <div class="book-buttons">
+        <button class="btn borrow">Borrow</button>
+        <button class="btn buy">Buy</button>
+      </div>
     </div>
-    <div class="book-card">
-      <img src="{% static 'library/images/book3.jpeg' %}" alt="Book3">
+ <!-- Book title and button Section -->
+     <div class="book-card">
+      <img src="{% static 'library/images/Memory.jpeg' %}" alt="Book2">
       <p>Memory</p>
+      <div class="book-buttons">
+        <button class="btn borrow">Borrow</button>
+        <button class="btn buy">Buy</button>
+      </div>
     </div>
-    <div class="book-card">
-      <img src="{% static 'library/images/book4.jpeg' %}" alt="Book4">
+ <!-- Book title and button Section -->
+     <div class="book-card">
+      <img src="{% static 'library/images/The way of the nameless.jpeg' %}" alt="Book2">
       <p>The way of the nameless</p>
+      <div class="book-buttons">
+        <button class="btn borrow">Borrow</button>
+        <button class="btn buy">Buy</button>
+      </div>
     </div>
-    <div class="book-card">
-      <img src="{% static 'library/images/book5.jpeg' %}" alt="Book4">
+ <!-- Book title and button Section -->
+     <div class="book-card">
+      <img src="{% static 'library/images/Planting the seed of hope.jpeg' %}" alt="Book2">
       <p>Planting the seed of hope</p>
+      <div class="book-buttons">
+        <button class="btn borrow">Borrow</button>
+        <button class="btn buy">Buy</button>
+      </div>
     </div>
-    <div class="book-card">
-      <img src="{% static 'library/images/book4.jpeg' %}" alt="Book4">
-      <p>Book Title 6</p>
-    </div>
-    <div class="book-card">
-      <img src="{% static 'library/images/book4.jpeg' %}" alt="Book4">
-      <p>Book Title 7 </p>
-    </div>
-    <div class="book-card">
-      <img src="{% static 'library/images/book4.jpeg' %}" alt="Book4">
-      <p>Book Title8 </p>
-    </div>
-    <div class="book-card">
-      <img src="{% static 'library/images/book4.jpeg' %}" alt="Book4">
-      <p>Book Title 9 </p>
-    </div>
-    <div class="book-card">
-      <img src="{% static 'library/images/book4.jpeg' %}" alt="Book4">
-      <p>Book Title 1o</p>
-    </div>
-  </div>
 
-<!-- Recently Returned Section -->
-  <div class="carousel-section-header">
-    <h2 class="home-h2">
-      <a href="#">Trending Books</a>
-    </h2>
-  </div>
 
-  <div class="carousel-container">
-    <div class="book-card">
-      <img src="{% static 'library/images/book1.jpeg' %}" alt="Book1">
-      <p>Modern Spaces</p>
-    </div>
-    <div class="book-card">
-      <img src="{% static 'library/images/book2.jpeg' %}" alt="Book2">
-      <p>The Rebirth of You</p>
-    </div>
-    <div class="book-card">
-      <img src="{% static 'library/images/book3.jpeg' %}" alt="Book3">
-      <p>Memory</p>
-    </div>
-    <div class="book-card">
-      <img src="{% static 'library/images/book4.jpeg' %}" alt="Book4">
-      <p>The way of the nameless</p>
-    </div>
-    <div class="book-card">
-      <img src="{% static 'library/images/book5.jpeg' %}" alt="Book4">
-      <p>Planting the seed of hope</p>
-    </div>
-    <div class="book-card">
-      <img src="{% static 'library/images/book4.jpeg' %}" alt="Book4">
-      <p>Book Title 6</p>
-    </div>
-    <div class="book-card">
-      <img src="{% static 'library/images/book4.jpeg' %}" alt="Book4">
-      <p>Book Title 7 </p>
-    </div>
-    <div class="book-card">
-      <img src="{% static 'library/images/book4.jpeg' %}" alt="Book4">
-      <p>Book Title8 </p>
-    </div>
-    <div class="book-card">
-      <img src="{% static 'library/images/book4.jpeg' %}" alt="Book4">
-      <p>Book Title 9 </p>
-    </div>
-    <div class="book-card">
-      <img src="{% static 'library/images/book4.jpeg' %}" alt="Book4">
-      <p>Book Title 1o</p>
-    </div>
-  </div>
-
-<!-- Recently Returned Section -->
-
-  <div class="carousel-section-header">
-    <h2 class="home-h2">
-      <a href="#">Trending Books</a>
-    </h2>
-  </div>
-
-  <div class="carousel-container">
-    <div class="book-card">
-      <img src="{% static 'library/images/book1.jpeg' %}" alt="Book1">
-      <p>Modern Spaces</p>
-    </div>
-    <div class="book-card">
-      <img src="{% static 'library/images/book2.jpeg' %}" alt="Book2">
-      <p>The Rebirth of You</p>
-    </div>
-    <div class="book-card">
-      <img src="{% static 'library/images/book3.jpeg' %}" alt="Book3">
-      <p>Memory</p>
-    </div>
-    <div class="book-card">
-      <img src="{% static 'library/images/book4.jpeg' %}" alt="Book4">
-      <p>The way of the nameless</p>
-    </div>
-    <div class="book-card">
-      <img src="{% static 'library/images/book5.jpeg' %}" alt="Book4">
-      <p>Planting the seed of hope</p>
-    </div>
-    <div class="book-card">
-      <img src="{% static 'library/images/book4.jpeg' %}" alt="Book4">
-      <p>Book Title 6</p>
-    </div>
-    <div class="book-card">
-      <img src="{% static 'library/images/book4.jpeg' %}" alt="Book4">
-      <p>Book Title 7 </p>
-    </div>
-    <div class="book-card">
-      <img src="{% static 'library/images/book4.jpeg' %}" alt="Book4">
-      <p>Book Title8 </p>
-    </div>
-    <div class="book-card">
-      <img src="{% static 'library/images/book4.jpeg' %}" alt="Book4">
-      <p>Book Title 9 </p>
-    </div>
-    <div class="book-card">
-      <img src="{% static 'library/images/book4.jpeg' %}" alt="Book4">
-      <p>Book Title 1o</p>
-    </div>
-  </div>
-
-<!-- Recently Returned Section -->
-
-  <div class="carousel-section-header">
-    <h2 class="home-h2">
-      <a href="#">Trending Books</a>
-    </h2>
-  </div>
-
-  <div class="carousel-container">
-    <div class="book-card">
-      <img src="{% static 'library/images/book1.jpeg' %}" alt="Book1">
-      <p>Modern Spaces</p>
-    </div>
-    <div class="book-card">
-      <img src="{% static 'library/images/book2.jpeg' %}" alt="Book2">
-      <p>The Rebirth of You</p>
-    </div>
-    <div class="book-card">
-      <img src="{% static 'library/images/book3.jpeg' %}" alt="Book3">
-      <p>Memory</p>
-    </div>
-    <div class="book-card">
-      <img src="{% static 'library/images/book4.jpeg' %}" alt="Book4">
-      <p>The way of the nameless</p>
-    </div>
-    <div class="book-card">
-      <img src="{% static 'library/images/book5.jpeg' %}" alt="Book4">
-      <p>Planting the seed of hope</p>
-    </div>
-    <div class="book-card">
-      <img src="{% static 'library/images/book4.jpeg' %}" alt="Book4">
-      <p>Book Title 6</p>
-    </div>
-    <div class="book-card">
-      <img src="{% static 'library/images/book4.jpeg' %}" alt="Book4">
-      <p>Book Title 7 </p>
-    </div>
-    <div class="book-card">
-      <img src="{% static 'library/images/book4.jpeg' %}" alt="Book4">
-      <p>Book Title8 </p>
-    </div>
-    <div class="book-card">
-      <img src="{% static 'library/images/book4.jpeg' %}" alt="Book4">
-      <p>Book Title 9 </p>
-    </div>
-    <div class="book-card">
-      <img src="{% static 'library/images/book4.jpeg' %}" alt="Book4">
-      <p>Book Title 1o</p>
-    </div>
+    <!-- Repeat for all books -->
   </div>
 </div>
 
-<!-- Footer -->
+
+<!-- Footer section here -->
 <footer class="footer">
     <div class="footer-container">
         <div class="footer-left">
